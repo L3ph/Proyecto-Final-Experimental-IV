@@ -206,6 +206,8 @@ Since $\ln\mathrm{MSD} = \ln(4D) + \alpha\ln\Delta t$, a diffusive curve is a st
 - **Left panel:** $D(f)$ from the linear fit. Features should be accepted only if they are also visible in `msd_all.png`.
 - **Right panel:** intercept $b(f)$; should be small and approximately constant. Large positive values indicate localisation noise or a distorted fit; negative values are interpreted through Eq. (10).
 
+Since version 2 the figure has a third panel with the local exponent $\alpha$ at short lags (1–4 frames) and at mid lags (0.2–1 s). Values of $\alpha$ obtained from 10 s videos are noisy (a purely Brownian synthetic trajectory gave $\alpha_\mathrm{mid}$ between 0.9 and 1.2); the 30 s dataset is preferable.
+
 ### 6.3 `summary_by_frequency.csv`
 
 | Column | Status at 30 fps |
@@ -217,12 +219,30 @@ Since $\ln\mathrm{MSD} = \ln(4D) + \alpha\ln\Delta t$, a diffusive curve is a st
 
 ---
 
-## 7. Preliminary observations (10 s dataset)
+## 6.4 Comparing two runs
 
-- The MSD of all frequencies has slope $\approx 1$ from the first lag (0.033 s) up to about 1.5 s: the motion is diffusive over the entire accessible range, and $\tau_c \lesssim 1$–2 frames.
-- $D(f)$ shows a maximum of about 5 mm²/s near 40 Hz, remains elevated (≈ 1.5–3.5 mm²/s) between roughly 32 and 54 Hz, decreases above 56 Hz, and reaches ≈ 0.2–0.5 mm²/s above 70 Hz.
-- Negative intercepts near 40 and 48 Hz are compatible with a finite $\tau_c$ of the order of 0.03–0.05 s, but this is not distinguishable from exposure averaging at the present resolution.
-- The 30 Hz trajectory has a non-monotonic MSD and its fitted $D$ and $b$ should be considered unreliable.
+```
+python brownian_analysis.py <csv_folder_10s> --tmax 10 --tag set10s_
+python brownian_analysis.py <csv_folder_30s> --tmax 30 --tag set30s_
+python compare_sets.py set10s_summary_by_frequency.csv set30s_summary_by_frequency.csv --labels 10s 30s
+```
+
+`compare_sets.py` reports, per frequency, the standardised difference $z$ (with bootstrap errors inflated by 1.5) and the global $\chi^2/\mathrm{ndof}$: a value near 1 indicates statistical compatibility, a value much larger than 1 indicates different experimental conditions or underestimated errors.
+
+---
+
+## 7. Preliminary observations (10 s and 30 s datasets)
+
+Numerical values below are read from the figures; the exact values are in `summary_by_frequency.csv`.
+
+- **Regime.** In both datasets the MSD has slope close to 1 from the first lag (0.033 s) to about 1.5 s. The motion is diffusive over the accessible range and $\tau_c \lesssim 1$–$2$ frames; the ballistic regime is not resolved at 30 fps.
+- **$D(f)$, 30 s dataset.** For $30\lesssim f\lesssim 58$ Hz, $D\approx 1.6$–$4.3$ mm²/s without a structure that clearly exceeds the dispersion of the estimator. Between 60 Hz ($\approx 1.6$ mm²/s) and 62 Hz ($\approx 0.7$ mm²/s) $D$ decreases abruptly, and it falls again to $\approx 0.3$ mm²/s above 76 Hz. In `msd_all.png` the curves separate into two bands, below and above approximately 60 Hz.
+- **The 40 Hz maximum is not reproduced.** The 10 s dataset gave $D\approx 5.4$ mm²/s at 40 Hz; the 30 s dataset gives $\approx 2.8$ mm²/s. With a single-video dispersion of 25–35 %, the difference is about 1.5 combined standard deviations, so the peak is not established. An earlier statement that it was robust has been withdrawn.
+- **Intercepts.** Most values are compatible with zero within their errors. For $30\le f\le 60$ Hz the mean is about $-0.2$ mm² (visual estimate), the order of magnitude predicted by exposure averaging alone, $-\tfrac{4}{3}DT_\mathrm{exp}\approx -0.1$ mm² for $D\approx 3$ mm²/s and $T_\mathrm{exp}\lesssim 1/30$ s. The negative intercepts of the 10 s dataset at 40 and 48 Hz are not reproduced at those frequencies. There is therefore **no evidence for a resolved $\tau_c$**.
+- **Anomalous point.** The 30 Hz trajectory of the 10 s dataset has a non-monotonic MSD; in the 30 s dataset $D(30\,\mathrm{Hz})\approx 2.2$ mm²/s is consistent with its neighbours.
+- **Working hypothesis (untested).** The abrupt decrease near 60 Hz may reflect a change in the state of the bed (reduced fluidisation of the beads) or a plate resonance. Distinguishing them requires a measurement of the driving amplitude or of the bead agitation as a function of $f$.
+
+Comparison between datasets: `compare_sets.py` (Section 6.4).
 
 ---
 
