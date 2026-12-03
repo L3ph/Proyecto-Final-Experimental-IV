@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Project Presentation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* ===== 1. COLORS AND FONTS: change them here ===== */
+:root{
+  --green:#3A913F;        /* institutional green */
+  --green-dark:#14492a;   /* titles */
+  --green-soft:#3A913F;   /* faded green tone */
+  --white:#ffffff;
+  --text:#27302b;
+  --font-title:"Libre Baskerville",Georgia,"Times New Roman",serif;
+  --font-body:"Source Sans 3","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#cfd8d2;font-family:var(--font-body);color:var(--text);overflow:hidden}
+
+/* The stage is always 1280x720 and is scaled to fit the screen (see script) */
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;
+  background:linear-gradient(135deg,var(--white) 0%,var(--white) 45%,var(--green-soft) 100%);
+  box-shadow:0 10px 40px rgba(0,0,0,.25);overflow:hidden}
+#stage::before{content:"";position:absolute;left:0;top:0;bottom:0;width:18px;background:var(--green)}
+
+/* ===== 2. LOGO: square space, bottom-right corner ===== */
+#logo{position:absolute;right:36px;bottom:30px;width:110px;height:110px;z-index:5;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--green);font-size:14px;text-align:center}
+#logo img{width:100%;height:100%;object-fit:contain}
+
+/* ===== 3. SLIDES ===== */
+.slide{position:absolute;inset:0;padding:70px 180px 150px 90px;opacity:0;visibility:hidden;
+  transition:opacity .45s ease,visibility .45s;display:flex;flex-direction:column;justify-content:center}
+.slide.active{opacity:1;visibility:visible}
+h1,h2{font-family:var(--font-title);color:var(--green-dark);font-weight:700}
+h1{font-size:46px;line-height:1.25;margin-bottom:28px}
+h2{font-size:36px;margin-bottom:12px;padding-bottom:14px;border-bottom:3px solid var(--green)}
+.slide h2 + *{margin-top:26px}
+p,li{font-size:25px;line-height:1.55}
+ul,ol{padding-left:28px}
+li{margin-bottom:10px}
+li::marker{color:var(--green)}
+.subtitle{font-size:26px;color:var(--green)}
+.meta{margin-top:34px;font-size:22px;line-height:1.6;border-left:4px solid var(--green);padding-left:18px}
+.cover h1{border:none}
+
+/* ===== 4. NAVIGATION ===== */
+#counter{position:absolute;left:44px;bottom:30px;font-family:var(--font-title);font-size:20px;color:var(--green-dark);z-index:5}
+#nav{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;z-index:5}
+#nav button{width:42px;height:42px;border-radius:50%;border:2px solid var(--green);background:var(--white);
+  color:var(--green);font-size:20px;cursor:pointer;transition:background .2s,color .2s}
+#nav button:hover,#nav button:focus-visible{background:var(--green);color:var(--white);outline:none}
+#dots{display:flex;gap:8px;margin:0 8px}
+#dots span{width:12px;height:12px;border-radius:50%;background:#b9cbbf;cursor:pointer}
+#dots span.on{background:var(--green)}
+#bar{position:absolute;left:18px;right:0;bottom:0;height:5px;background:var(--green-soft);z-index:5}
+#bar div{height:100%;width:0;background:var(--green);transition:width .4s}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- ===== SLIDES: copy a <section> block to add one ===== -->
+  <section class="slide cover active">
+    <h1>Title of the Experimental Final Project</h1>
+    <p class="subtitle">Final degree project</p>
+    <div class="meta">Author: Your Full Name<br>Advisor: Advisor's Name<br>Program, Institution · 2026</div>
+  </section>
+
+  <section class="slide">
+    <h2>Contents</h2>
+    <ol>
+      <li>Introduction and problem</li>
+      <li>Objectives</li>
+      <li>Methodology</li>
+      <li>Results</li>
+      <li>Conclusions</li>
+    </ol>
+  </section>
+
+  <section class="slide">
+    <h2>Introduction</h2>
+    <p>Describe the context of the study, the problem you address and why it matters. Keep it to two or three sentences.</p>
+  </section>
+
+  <section class="slide">
+    <h2>Objectives</h2>
+    <p><strong>General objective:</strong> Write the main goal of the project.</p>
+    <ul>
+      <li>Specific objective 1</li>
+      <li>Specific objective 2</li>
+      <li>Specific objective 3</li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <h2>Methodology</h2>
+    <ul>
+      <li>Experimental design and variables</li>
+      <li>Materials and equipment</li>
+      <li>Procedure and data analysis</li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <h2>Results</h2>
+    <p>Summarize your main findings here. To show a figure or chart, insert it with:</p>
+    <p><code>&lt;img src="figure1.png" alt="Description" style="max-width:100%;max-height:300px"&gt;</code></p>
+  </section>
+
+  <section class="slide">
+    <h2>Conclusions</h2>
+    <ul>
+      <li>Conclusion 1, linked to objective 1</li>
+      <li>Conclusion 2, linked to objective 2</li>
+      <li>Recommendations and future work</li>
+    </ul>
+  </section>
+
+  <section class="slide cover">
+    <h1>Thank you</h1>
+    <p class="subtitle">Questions and discussion</p>
+    <div class="meta">your.email@institution.edu</div>
+  </section>
+
+  <!-- Logo: replace the placeholder text with <img src="logo.png" alt="Logo"> -->
+  <div id="logo"><img src="C:\Users\aleph\Documents\UdeA\QUINTO SEMESTRE\Experimental IV\Proyecto final\Presentacion\logosimbolo-vertical.png" alt="Logo"></div>
+
+  <div id="counter"></div>
+  <div id="nav">
+    <button id="prev" aria-label="Previous slide">&#8592;</button>
+    <div id="dots"></div>
+    <button id="next" aria-label="Next slide">&#8594;</button>
+  </div>
+  <div id="bar"><div></div></div>
+</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const dots=document.getElementById('dots');
+const counter=document.getElementById('counter');
+const bar=document.querySelector('#bar div');
+let i=0;
+
+slides.forEach((_,n)=>{const d=document.createElement('span');d.onclick=()=>go(n);dots.appendChild(d)});
+
+function go(n){
+  i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+  [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+  counter.textContent=(i+1)+' / '+slides.length;
+  bar.style.width=((i+1)/slides.length*100)+'%';
+  location.hash=i+1;
+}
+document.getElementById('next').onclick=()=>go(i+1);
+document.getElementById('prev').onclick=()=>go(i-1);
+
+document.addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}
+  if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);
+  if(e.key==='Home')go(0);
+  if(e.key==='End')go(slides.length-1);
+  if(e.key==='f'||e.key==='F')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+});
+let x0=null;
+document.addEventListener('touchstart',e=>x0=e.touches[0].clientX);
+document.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(i+(d<0?1:-1));x0=null});
+
+function fit(){
+  const s=Math.min(innerWidth/1280,innerHeight/720);
+  document.getElementById('stage').style.transform='translate(-50%,-50%) scale('+s+')';
+}
+addEventListener('resize',fit);fit();
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
