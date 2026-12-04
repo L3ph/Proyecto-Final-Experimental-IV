@@ -23,10 +23,12 @@ def parse_freq(path):
     m = re.search(r'(\d+(?:\.\d+)?)\s*hz', name, re.I) or re.search(r'(\d+(?:\.\d+)?)', name)
     return float(m.group(1)) if m else np.nan
 
-def load(path, disk_diam_mm, tmax=None, mm_per_px=None):
+def load(path, disk_diam_mm, tmax=None, mm_per_px=None, tmin=0.0):
     df = pd.read_csv(path).sort_values("frame")
+    t0 = df["time"].iloc[0]                      # analyse the time block [tmin, tmax] of the video
+    df = df[df["time"] >= t0 + tmin]
     if tmax is not None:
-        df = df[df["time"] <= df["time"].iloc[0] + tmax]
+        df = df[df["time"] <= t0 + tmax]
     if mm_per_px is None:   # scale from the disk size seen by the tracker
         mm_per_px = (disk_diam_mm/2) / np.nanmedian(df["radius"])
     f = df["frame"].values.astype(int); f -= f.min()
@@ -116,7 +118,7 @@ def analyse(pos, dt, win_s=5.0, max_lag_s=1.5, n_boot=300, seed=0, remove_drift=
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("folder", nargs="+", help="folder with CSVs (spaces allowed, quotes optional)"); ap.add_argument("--disk-diam-mm", type=float, default=6.0)
-    ap.add_argument("--tmax", type=float, default=10.0); ap.add_argument("--win", type=float, default=2.5); ap.add_argument("--remove-drift", action="store_true"); ap.add_argument("--tag", default="", help="prefix for output files, e.g. set30s_")
+    ap.add_argument("--tmax", type=float, default=10.0); ap.add_argument("--tmin", type=float, default=0.0); ap.add_argument("--win", type=float, default=2.5); ap.add_argument("--remove-drift", action="store_true"); ap.add_argument("--tag", default="", help="prefix for output files, e.g. set30s_")
     a = ap.parse_args()
     rows, curves = [], {}
     clean = lambda t: Path(t.strip().strip('"').strip("'")).expanduser()
@@ -132,7 +134,7 @@ def main():
                  f"Contents: {[p.name for p in folder.iterdir()][:15]}")
     print(f"Found {len(files)} CSV files")
     for path in files:
-        pos, dt, s = load(path, a.disk_diam_mm, a.tmax)
+        pos, dt, s = load(path, a.disk_diam_mm, a.tmax, tmin=a.tmin)
         res, lags, msd = analyse(pos, dt, a.win, remove_drift=a.remove_drift)
         res.update(freq=parse_freq(path), file=Path(path).name, mm_per_px=s)
         rows.append(res); curves[res["freq"]] = (lags, msd, res)
